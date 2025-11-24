@@ -8,7 +8,7 @@ module.exports = {
     ],
     tags: '@regression',
     format: [
-      'pretty',
+      // 'pretty',
       'html:./reports/cucumber-report.html'
     ],
     requireModule: ['ts-node/register']
