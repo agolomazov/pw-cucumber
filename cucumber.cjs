@@ -7,7 +7,10 @@ module.exports = {
       './src/step-definitions/**/*.ts',
     ],
     tags: '@regression',
-    format: ['pretty'],
+    format: [
+      'pretty',
+      'html:./reports/cucumber-report.html'
+    ],
     requireModule: ['ts-node/register']
   }
 }
