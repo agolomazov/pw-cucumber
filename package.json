@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:cucumber": "pnpm exec cucumber-js src/features/*.feature --require-module ts-node/register --require src/step-definitions/**/**/*.ts --require src/utils/cucumber-timeout.ts",
+    "test:feature": "pnpm exec cucumber-js src/features/Login.feature --require-module ts-node/register --require src/step-definitions/**/**/*.ts --require src/utils/cucumber-timeout.ts",
     "test": "pnpm exec cucumber-js --config ./cucumber.cjs --profile default"
   },
   "keywords": [],

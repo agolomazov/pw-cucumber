@@ -14,6 +14,10 @@ When('Я жму по ссылке Contact Us', async () => {
   await contactUsLink.click();
 });
 
+When('Я жму по ссылке Login Portal', async () => {
+  await pageFixture.page.getByRole('link', { name: 'LOGIN PORTAL Login Portal Are' }).click();
+});
+
 When('Я переключаюсь в браузере на вновь открытый таб', async () => {
   await pageFixture.context.waitForEvent('page');
 
