@@ -1,11 +1,12 @@
 module.exports = {
   default: {
-    // paths: ['./src/features/**/*.feature'],
-    paths: ['./src/features/Login.feature'],
+    paths: ['./src/features/**/*.feature'],
+    // paths: ['./src/features/Login.feature'],
     require: [
       './src/utils/cucumber-timeout.ts',
       './src/step-definitions/**/*.ts',
     ],
+    tags: '@regression',
     format: ['pretty'],
     requireModule: ['ts-node/register']
   }
