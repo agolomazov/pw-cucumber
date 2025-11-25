@@ -1,11 +1,27 @@
-import { World, setWorldConstructor } from '@cucumber/cucumber';
+import { IWorldOptions, World, setWorldConstructor } from '@cucumber/cucumber';
+import { PageManager } from '../../pom/PageManager';
+import { BasePage } from '../../pom/BasePage';
 
-export class CucumberWord extends World {
+export class CucumberWorld extends World {
+  public pageManager: PageManager;
+  public basePage: BasePage;
+
   private url?: string;
-
   private firstName?: string;
   private lastName?: string;
   private emailAddress?: string;
+
+  constructor({
+    attach,
+    log,
+    parameters,
+    link,
+  }: IWorldOptions) {
+    super({ attach, log, parameters, link });
+
+    this.pageManager = new PageManager();
+    this.basePage = this.pageManager.createBasePage();
+  }
 
   setUrl(url: string)  {
     this.url = url;
@@ -41,4 +57,4 @@ export class CucumberWord extends World {
 }
 
 // Tell Cucumber World to use our Custom World
-setWorldConstructor(CucumberWord);
+setWorldConstructor(CucumberWorld);

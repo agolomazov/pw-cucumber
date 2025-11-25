@@ -7,12 +7,12 @@ module.exports = {
       './src/utils/playwright-timeout.ts',
       './src/step-definitions/**/*.ts',
     ],
-    tags: '@regression',
+    tags: '@base or @smoke', // example with several tags
     format: [
       // 'pretty',
       'html:./reports/cucumber-report.html'
     ],
-    requireModule: ['ts-node/register'],
+    requireModule: ['ts-node/esm'],
     language: "ru",
     parallel: 1,
     publish: false

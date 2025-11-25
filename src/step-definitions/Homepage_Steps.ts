@@ -1,15 +1,15 @@
-import { Given, When, world } from '@cucumber/cucumber';
-import { pageFixture } from './hooks/browserContextFixture';
+import { Given, When } from '@cucumber/cucumber';
 import logger from '../logger/logger';
+import { CucumberWorld } from './world/CucumberWord';
 
 const url = "https://webdriveruniversity.com";
 
-Given('Я открываю главную страницу сайта', async () => {
+Given('Я открываю главную страницу сайта', async function (this: CucumberWorld) {
   // Access URL
   try {
-    await pageFixture.page.goto(url);
+    this.basePage.navigate(url);
     logger.info('Accessing URL:' + url);
-    world.setUrl(url)
+    this.setUrl(url)
   } catch (error) {
     if (error instanceof Error) {
       logger.error('An error has occurred:' + error.message)
@@ -17,12 +17,10 @@ Given('Я открываю главную страницу сайта', async ()
   }
 });
 
-When('Я жму по ссылке Contact Us', async () => {
-  const contactUsLink = pageFixture.page.getByRole('link', { name: 'CONTACT US Contact Us Form' });
-
-  await contactUsLink.click();
+When('Я жму по ссылке Contact Us', async function (this: CucumberWorld) {
+  await this.basePage.waitAndClickByRole('link', 'CONTACT US Contact Us Form');
 });
 
-When('Я жму по ссылке Login Portal', async () => {
-  await pageFixture.page.getByRole('link', { name: 'LOGIN PORTAL Login Portal Are' }).click();
+When('Я жму по ссылке Login Portal', async function (this: CucumberWorld) {
+  await this.basePage.waitAndClickByRole('link', 'LOGIN PORTAL Login Portal Are');
 });

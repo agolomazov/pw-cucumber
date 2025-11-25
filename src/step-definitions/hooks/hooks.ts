@@ -2,6 +2,7 @@ import { After, AfterAll, Before, BeforeAll, Status } from '@cucumber/cucumber';
 import { Browser, BrowserType, chromium, firefox, webkit } from '@playwright/test';
 import { pageFixture } from './browserContextFixture';
 import { setGlobalSettings } from '../../utils/playwright-timeout';
+import { PageManager } from '../../pom/PageManager';
 
 // load env variables from .env file
 import { config as loadEnv } from 'dotenv';
@@ -68,12 +69,14 @@ AfterAll(async function () {
   console.log("\nFinished execution of test suite!");
 });
 
-Before(async function () {
+Before(async function (this) {
   try {
     browserInstance = await initializeBrowserContext(config.browser);
     console.log(`Browser context initialized for: ${config.browser}`);
 
     await initializePage();
+    this.pageManager = new PageManager();
+    this.basePage = this.pageManager.createBasePage();
   } catch (error) {
     console.error('Browser context initialization failed:', error);
   }
