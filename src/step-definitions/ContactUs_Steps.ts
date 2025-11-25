@@ -1,4 +1,4 @@
-import { Then, When, world } from '@cucumber/cucumber';
+import { Then, When } from '@cucumber/cucumber';
 import { Faker, ru } from '@faker-js/faker';
 import { expect } from '@playwright/test';
 import { pageFixture } from '../hooks/browserContextFixture';
@@ -49,17 +49,17 @@ When('Для комментария я указываю {string} и число {
 When('Я заполняю случайным значением поле Имя', async function(this: CucumberWorld) {
   const firstName = faker.person.firstName();
   await this.contactUsPage.fillFirstName(firstName);
-  world.setFirstName(firstName);
+  this.setFirstName(firstName);
 });
 
 When('Я заполняю случайным значением поле Фамилия', async function (this: CucumberWorld) {
   const lastName = faker.person.lastName();
   await this.contactUsPage.fillLastName(lastName);
-  world.setLastName(lastName);
+  this.setLastName(lastName);
 });
 
 When('Я ввожу случайный комментарий', async function (this: CucumberWorld) {
-  const commentText = `Please could your contact me?\n Thanks ${world.getFirstName()} ${world.getLastName()} ${world.getEmailAddress()}`;
+  const commentText = `Please could your contact me?\n Thanks ${this.getFirstName()} ${this.getLastName()} ${this.getEmailAddress()}`;
   await this.contactUsPage.fillComment(commentText);
 });
 
@@ -70,7 +70,7 @@ When('Я указываю контактный email случайным знач
   });
 
   await this.contactUsPage.fillEmailAddress(email);
-  world.setEmailAddress(email);
+  this.setEmailAddress(email);
 });
 
 When('Я ввожу в поле Имя {string} и в поле Фамилия {string}', async function (this: CucumberWorld, firstName: string, lastName: string) {
