@@ -1,6 +1,6 @@
 module.exports = {
   default: {
-    paths: ['./src/features/**/*.feature'],
+    paths: ['./features/**/*.feature'],
     // paths: ['./src/features/Login.feature'],
     require: [
       './src/utils/cucumber-timeout.ts',
