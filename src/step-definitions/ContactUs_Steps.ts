@@ -1,10 +1,14 @@
-import { Then, When } from '@cucumber/cucumber';
+import { Given, Then, When } from '@cucumber/cucumber';
 import { Faker, ru } from '@faker-js/faker';
 import { expect } from '@playwright/test';
 import { pageFixture } from '../hooks/browserContextFixture';
 import { CucumberWorld } from './world/CucumberWord';
 
 const faker = new Faker({ locale: [ru] });
+
+Given('Я открываю страницу Свяжитесь С Нами', async function (this: CucumberWorld) {
+  await this.contactUsPage.navigate('https://webdriveruniversity.com/Contact-Us/contactus.html');
+});
 
 When('Я заполняю поле Имя', async function (this: CucumberWorld) {
   await this.contactUsPage.fillFirstName('Joe');
