@@ -9,7 +9,7 @@ Given('Я открываю главную страницу сайта', async fu
   try {
     this.basePage.navigate(url);
     logger.info('Accessing URL:' + url);
-    this.setUrl(url)
+    this.setUrl(url);
   } catch (error) {
     if (error instanceof Error) {
       logger.error('An error has occurred:' + error.message)
