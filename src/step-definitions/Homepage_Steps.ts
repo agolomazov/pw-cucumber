@@ -1,6 +1,6 @@
 import { Given, When } from '@cucumber/cucumber';
 import logger from '../logger/logger';
-import { CucumberWorld } from './world/CucumberWord';
+import { CucumberWorld } from '../world/CucumberWord';
 
 const url = "https://webdriveruniversity.com";
 

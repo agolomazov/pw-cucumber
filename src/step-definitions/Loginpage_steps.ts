@@ -1,5 +1,5 @@
 import { Given, Then, When } from '@cucumber/cucumber';
-import { CucumberWorld } from './world/CucumberWord';
+import { CucumberWorld } from '../world/CucumberWord';
 
 Given('Я захожу на страницу авторизации', async function (this: CucumberWorld) {
   await this.loginPage.openPage();

@@ -1,9 +1,9 @@
 import { IWorldOptions, World, setWorldConstructor } from '@cucumber/cucumber';
-import { PageManager } from '../../pom/PageManager';
-import { BasePage } from '../../pom/BasePage';
-import { HomePage } from '../../pom/HomePage';
-import { ContactUsPage } from '../../pom/ContactUsPage';
-import { LoginPage } from '../../pom/LoginPage';
+import { PageManager } from '../pom/PageManager';
+import { BasePage } from '../pom/BasePage';
+import { HomePage } from '../pom/HomePage';
+import { ContactUsPage } from '../pom/ContactUsPage';
+import { LoginPage } from '../pom/LoginPage';
 
 export class CucumberWorld extends World {
   public pageManager: PageManager;
