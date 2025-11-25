@@ -7,7 +7,8 @@ module.exports = {
       './src/utils/playwright-timeout.ts',
       './src/step-definitions/**/*.ts',
     ],
-    tags: '@base or @smoke', // example with several tags
+    // tags: '@base or @smoke', // example with several tags
+    tags: '@regression', // example with several tags
     format: [
       // 'pretty',
       'html:./reports/cucumber-report.html'

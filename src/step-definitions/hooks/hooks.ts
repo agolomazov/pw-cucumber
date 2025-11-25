@@ -77,6 +77,7 @@ Before(async function (this) {
     await initializePage();
     this.pageManager = new PageManager();
     this.basePage = this.pageManager.createBasePage();
+    this.homePage = this.pageManager.createHomePage();
   } catch (error) {
     console.error('Browser context initialization failed:', error);
   }

@@ -1,10 +1,12 @@
 import { IWorldOptions, World, setWorldConstructor } from '@cucumber/cucumber';
 import { PageManager } from '../../pom/PageManager';
 import { BasePage } from '../../pom/BasePage';
+import { HomePage } from '../../pom/HomePage';
 
 export class CucumberWorld extends World {
   public pageManager: PageManager;
   public basePage: BasePage;
+  public homePage: HomePage;
 
   private url?: string;
   private firstName?: string;
@@ -21,6 +23,7 @@ export class CucumberWorld extends World {
 
     this.pageManager = new PageManager();
     this.basePage = this.pageManager.createBasePage();
+    this.homePage = this.pageManager.createHomePage();
   }
 
   setUrl(url: string)  {

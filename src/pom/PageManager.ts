@@ -1,6 +1,7 @@
 import { Page } from "@playwright/test";
 import { pageFixture } from "../step-definitions/hooks/browserContextFixture";
 import { BasePage } from "./BasePage";
+import { HomePage } from "./HomePage";
 
 export class PageManager {
   get page(): Page {
@@ -9,5 +10,9 @@ export class PageManager {
 
   createBasePage(): BasePage {
     return new BasePage();
+  }
+
+  createHomePage(): HomePage {
+    return new HomePage();
   }
 }

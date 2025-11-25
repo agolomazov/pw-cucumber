@@ -18,9 +18,9 @@ Given('Я открываю главную страницу сайта', async fu
 });
 
 When('Я жму по ссылке Contact Us', async function (this: CucumberWorld) {
-  await this.basePage.waitAndClickByRole('link', 'CONTACT US Contact Us Form');
+  await this.homePage.clickOnContactUsButton();
 });
 
 When('Я жму по ссылке Login Portal', async function (this: CucumberWorld) {
-  await this.basePage.waitAndClickByRole('link', 'LOGIN PORTAL Login Portal Are');
+  await this.homePage.clickOnLoginPortalButton();
 });
