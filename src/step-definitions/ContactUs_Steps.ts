@@ -1,7 +1,7 @@
 import { Then, When } from '@cucumber/cucumber';
 import { Faker, ru } from '@faker-js/faker';
 import { expect } from '@playwright/test';
-import { pageFixture } from './hooks/browserContextFixture';
+import { pageFixture } from '../hooks/browserContextFixture';
 import { CucumberWorld } from './world/CucumberWord';
 
 const faker = new Faker({ locale: [ru] });

@@ -1,8 +1,8 @@
 import { After, AfterAll, Before, BeforeAll, Status } from '@cucumber/cucumber';
 import { Browser, BrowserType, chromium, firefox, webkit } from '@playwright/test';
 import { pageFixture } from './browserContextFixture';
-import { setGlobalSettings } from '../../utils/playwright-timeout';
-import { PageManager } from '../../pom/PageManager';
+import { setGlobalSettings } from '../utils/playwright-timeout';
+import { PageManager } from '../pom/PageManager';
 
 // load env variables from .env file
 import { config as loadEnv } from 'dotenv';

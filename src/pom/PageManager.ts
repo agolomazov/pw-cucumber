@@ -1,5 +1,5 @@
 import { Page } from "@playwright/test";
-import { pageFixture } from "../step-definitions/hooks/browserContextFixture";
+import { pageFixture } from "../hooks/browserContextFixture";
 import { BasePage } from "./BasePage";
 import { HomePage } from "./HomePage";
 import { ContactUsPage } from "./ContactUsPage";
