@@ -6,7 +6,9 @@ module.exports = {
       './src/step-definitions/**/*.ts',
       './src/utils/cucumber-timeout.ts',
       './src/utils/playwright-timeout.ts',
+      './src/step-definitions/**/*.ts',
       './src/hooks/hooks.ts',
+      './src/world/CucumberWord.ts',
     ],
     // tags: '@base or @smoke', // example with several tags
     tags: '@regression', // example with several tags
