@@ -5,21 +5,21 @@ import dotenv from 'dotenv';
 dotenv.config({ path: './env/.env' });
 
 const myFormat = winston.format.printf(({ level, message, timestamp }) => {
-    let colorizedMessage = message as string;
+  let colorizedMessage = message as string;
 
-    switch(level) {
-        case 'error':
-            colorizedMessage = colors.red(String(message));
-            break;
-        case 'warn':
-            colorizedMessage = colors.yellow(String(message));
-            break;
-        case 'info':
-            colorizedMessage = colors.green(String(message));
-            break;
-    }
+  switch(level) {
+    case 'error':
+      colorizedMessage = colors.red(String(message));
+      break;
+    case 'warn':
+      colorizedMessage = colors.yellow(String(message));
+      break;
+    case 'info':
+      colorizedMessage = colors.green(String(message));
+      break;
+  }
 
-    return `${timestamp} ${level}: ${colorizedMessage}`;
+  return `${timestamp} ${level}: ${colorizedMessage}`;
 });
 
 const logger = winston.createLogger({
@@ -32,5 +32,7 @@ const logger = winston.createLogger({
         new winston.transports.Console()
     ]
 });
+
+export type Logger = typeof logger;
 
 export default logger;

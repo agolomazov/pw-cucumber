@@ -1,9 +1,10 @@
 import { IWorldOptions, World, setWorldConstructor } from '@cucumber/cucumber';
-import { PageManager } from '../../pom/PageManager';
-import { BasePage } from '../../pom/BasePage';
-import { HomePage } from '../../pom/HomePage';
-import { ContactUsPage } from '../../pom/ContactUsPage';
-import { LoginPage } from '../../pom/LoginPage';
+import { PageManager } from '../pom/PageManager';
+import { BasePage } from '../pom/BasePage';
+import { HomePage } from '../pom/HomePage';
+import { ContactUsPage } from '../pom/ContactUsPage';
+import { LoginPage } from '../pom/LoginPage';
+import logger from '../logger/logger';
 
 export class CucumberWorld extends World {
   public pageManager: PageManager;
@@ -25,7 +26,7 @@ export class CucumberWorld extends World {
   }: IWorldOptions) {
     super({ attach, log, parameters, link });
 
-    this.pageManager = new PageManager();
+    this.pageManager = new PageManager(logger);
     this.basePage = this.pageManager.createBasePage();
     this.homePage = this.pageManager.createHomePage();
     this.contactUsPage = this.pageManager.createContactUsPage();

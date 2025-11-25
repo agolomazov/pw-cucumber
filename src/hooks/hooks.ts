@@ -1,11 +1,12 @@
 import { After, AfterAll, Before, BeforeAll, Status } from '@cucumber/cucumber';
 import { Browser, BrowserType, chromium, firefox, webkit } from '@playwright/test';
 import { pageFixture } from './browserContextFixture';
-import { setGlobalSettings } from '../../utils/playwright-timeout';
-import { PageManager } from '../../pom/PageManager';
+import { setGlobalSettings } from '../utils/playwright-timeout';
+import { PageManager } from '../pom/PageManager';
 
 // load env variables from .env file
 import { config as loadEnv } from 'dotenv';
+import logger from '../logger/logger';
 const env = loadEnv({ path: './env/.env' });
 
 // Create a configuration object for ease access to env variables
@@ -75,7 +76,7 @@ Before(async function (this) {
     console.log(`Browser context initialized for: ${config.browser}`);
 
     await initializePage();
-    this.pageManager = new PageManager();
+    this.pageManager = new PageManager(logger);
     this.basePage = this.pageManager.createBasePage();
     this.homePage = this.pageManager.createHomePage();
     this.contactUsPage = this.pageManager.createContactUsPage();

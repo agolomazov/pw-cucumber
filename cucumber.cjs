@@ -1,11 +1,12 @@
 module.exports = {
   default: {
-    paths: ['./src/features/**/*.feature'],
+    paths: ['./features/**/*.feature'],
     // paths: ['./src/features/Login.feature'],
     require: [
+      './src/step-definitions/**/*.ts',
       './src/utils/cucumber-timeout.ts',
       './src/utils/playwright-timeout.ts',
-      './src/step-definitions/**/*.ts',
+      './src/hooks/hooks.ts',
     ],
     // tags: '@base or @smoke', // example with several tags
     tags: '@regression', // example with several tags
