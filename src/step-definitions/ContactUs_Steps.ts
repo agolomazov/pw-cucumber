@@ -1,80 +1,81 @@
 import { Then, When, world } from '@cucumber/cucumber';
-import { pageFixture } from './hooks/browserContextFixture';
-import { expect } from '@playwright/test';
 import { Faker, ru } from '@faker-js/faker';
-import logger from '../logger/logger';
+import { expect } from '@playwright/test';
+import { pageFixture } from './hooks/browserContextFixture';
+import { CucumberWorld } from './world/CucumberWord';
 
 const faker = new Faker({ locale: [ru] });
 
-When('Я заполняю поле Имя', async () => {
-  logger.info(`Base URL stored in Cucumber World : ${world.getURL()}`);
-  await pageFixture.page.getByPlaceholder('First Name').fill('Joe');
+When('Я заполняю поле Имя', async function (this: CucumberWorld) {
+  await this.contactUsPage.fillFirstName('Joe');
 });
 
-When('Я заполняю поле Фамилия', async () => {
-  await pageFixture.page.getByPlaceholder('Last Name').fill('Ronaldo');
+When('Я заполняю поле Фамилия', async function(this: CucumberWorld) {
+  await this.contactUsPage.fillLastName('Ronaldo');
 });
 
-When('Я заполняю email адрес', async () => {
-  await pageFixture.page.getByPlaceholder('Email Address').fill('example@test.com');
+When('Я заполняю email адрес', async function (this: CucumberWorld) {
+  await this.contactUsPage.fillEmailAddress('example@test.com');
 });
 
-When('Я добавляю комментарий', async () => {
-  await pageFixture.page.getByPlaceholder('Comments').fill('Simple test comment');
+When('Я добавляю комментарий', async function (this: CucumberWorld) {
+  await this.contactUsPage.fillComment('Simple test comment');
 });
 
-When('Я жму по кнопке отправки формы контактов', async () => {
-  await pageFixture.page.getByRole('button', { name: 'SUBMIT' }).click();
+When('Я жму по кнопке отправки формы контактов', async function (this: CucumberWorld) {
+  await this.contactUsPage.clickOnSubmit();
 });
 
 // Add specific scenarios with cucumber expression
 
-When('Я заполняю поле Имя значением {string}', async (firstName: string) => {
-  await pageFixture.page.getByPlaceholder('First Name').fill(firstName);
+When('Я заполняю поле Имя значением {string}', async function (this: CucumberWorld, firstName: string) {
+  await this.contactUsPage.fillFirstName(firstName);
 });
 
- When('Я заполняю поле Фамилия значением {string}', async (lastName: string) => {
-  await pageFixture.page.getByPlaceholder('Last Name').fill(lastName);
+When('Я заполняю поле Фамилия значением {string}', async function (this: CucumberWorld, lastName: string) {
+  await this.contactUsPage.fillLastName(lastName);
 });
 
-When('Я указываю контактный email как {string}', async (email: string) => {
-  await pageFixture.page.getByPlaceholder('Email Address').fill(email);
+When('Я указываю контактный email как {string}', async function (this: CucumberWorld, email: string) {
+  await this.contactUsPage.fillEmailAddress(email);
 });
 
-When('Для комментария я указываю {string} и число {int}', async (word: string, num: number) => {
-  await pageFixture.page.getByPlaceholder('Comments').fill(`${word} ${num}`);
+When('Для комментария я указываю {string} и число {int}', async function (this: CucumberWorld, word: string, num: number) {
+  const commentText=  `${word} ${num}`;
+  await this.contactUsPage.fillComment(commentText);
 });
 
 // Random steps
-When('Я заполняю случайным значением поле Имя', async () => {
+When('Я заполняю случайным значением поле Имя', async function(this: CucumberWorld) {
   const firstName = faker.person.firstName();
-  await pageFixture.page.getByPlaceholder('First Name').fill(firstName);
+  await this.contactUsPage.fillFirstName(firstName);
   world.setFirstName(firstName);
 });
 
-When('Я заполняю случайным значением поле Фамилия', async () => {
+When('Я заполняю случайным значением поле Фамилия', async function (this: CucumberWorld) {
   const lastName = faker.person.lastName();
-  await pageFixture.page.getByPlaceholder('Last Name').fill(lastName);
+  await this.contactUsPage.fillLastName(lastName);
   world.setLastName(lastName);
 });
 
-When('Я ввожу случайный комментарий', async () => {
+When('Я ввожу случайный комментарий', async function (this: CucumberWorld) {
   const commentText = `Please could your contact me?\n Thanks ${world.getFirstName()} ${world.getLastName()} ${world.getEmailAddress()}`;
-  await pageFixture.page.getByPlaceholder('Comments').fill(commentText);
+  await this.contactUsPage.fillComment(commentText);
 });
 
-When('Я указываю контактный email случайным значением', async () => {
+When('Я указываю контактный email случайным значением', async function (this: CucumberWorld) {
   const email = faker.internet.email({
     firstName: faker.person.firstName(),
     lastName: faker.person.lastName(),
   });
-  await pageFixture.page.getByPlaceholder('Email Address').fill(email);
+
+  await this.contactUsPage.fillEmailAddress(email);
   world.setEmailAddress(email);
 });
 
-When('Я ввожу в поле Имя {string} и в поле Фамилия {string}', async (firstName: string, lastName: string) => {
-  await pageFixture.page.getByPlaceholder('First Name').fill(firstName);
-  await pageFixture.page.getByPlaceholder('Last Name').fill(lastName);
+When('Я ввожу в поле Имя {string} и в поле Фамилия {string}', async function (this: CucumberWorld, firstName: string, lastName: string) {
+  await this.contactUsPage.fillFirstName(firstName);
+  await this.contactUsPage.fillLastName(lastName);
 });
 
 When('Я ввожу в поле Email {string} и указываю комментарий {string}', async (email: string, comment: string) => {
@@ -82,37 +83,17 @@ When('Я ввожу в поле Email {string} и указываю коммен�
   await pageFixture.page.getByPlaceholder('Comments').fill(comment);
 });
 
-Then('Я должен увидеть сообщение об успешной отправке контактной формы', async () => {
-  await pageFixture.page.waitForSelector('#contact_reply h1', { timeout: 1_000 });
-
-  const text = await pageFixture.page.innerText('#contact_reply h1');
-
+Then('Я должен увидеть сообщение об успешной отправке контактной формы', async function(this: CucumberWorld) {
+  const text = await this.contactUsPage.getSuccessfulMessage();
   expect(text).toBe("Thank You for your Message!");
 });
 
-Then('Я должен увидеть сообщение об ошибке при отправке контактной формы', async () => {
-  await pageFixture.page.waitForSelector("body");
-  const bodyElement = pageFixture.page.locator("body");
-
-  const bodyText = await bodyElement.textContent();
-
+Then('Я должен увидеть сообщение об ошибке при отправке контактной формы', async function(this: CucumberWorld) {
+  const bodyText = await this.contactUsPage.getErrorMessage();
   expect(bodyText).toMatch(/Error/);
 });
 
-Then('Я должен увидеть сообщение с текстом {string}', async (message: string) => {
-  await pageFixture.page.waitForSelector('//h1 | //body', { state: 'visible' });
-
-  const elements = await pageFixture.page.locator("//h1 | //body").elementHandles();
-  let foundElementText = '';
-
-  for (let element of elements) {
-    let text = await element.innerText();
-
-    if (text.includes(message)) {
-      foundElementText = text;
-      break;
-    }
-  }
-
-  expect(foundElementText).toContain(message);
+Then('Я должен увидеть сообщение с текстом {string}', async function (this: CucumberWorld, message: string) {
+  const headerText = await this.contactUsPage.getHeaderText(message);
+  expect(headerText).toContain(message);
 });
