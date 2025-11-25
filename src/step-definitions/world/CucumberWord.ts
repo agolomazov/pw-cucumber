@@ -3,12 +3,14 @@ import { PageManager } from '../../pom/PageManager';
 import { BasePage } from '../../pom/BasePage';
 import { HomePage } from '../../pom/HomePage';
 import { ContactUsPage } from '../../pom/ContactUsPage';
+import { LoginPage } from '../../pom/LoginPage';
 
 export class CucumberWorld extends World {
   public pageManager: PageManager;
   public basePage: BasePage;
   public homePage: HomePage;
   public contactUsPage: ContactUsPage;
+  public loginPage: LoginPage;
 
   private url?: string;
   private firstName?: string;
@@ -27,6 +29,7 @@ export class CucumberWorld extends World {
     this.basePage = this.pageManager.createBasePage();
     this.homePage = this.pageManager.createHomePage();
     this.contactUsPage = this.pageManager.createContactUsPage();
+    this.loginPage = this.pageManager.createLoginPage();
   }
 
   setUrl(url: string)  {
