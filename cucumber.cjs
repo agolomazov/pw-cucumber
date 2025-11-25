@@ -12,6 +12,8 @@ module.exports = {
       'html:./reports/cucumber-report.html'
     ],
     requireModule: ['ts-node/register'],
-    language: "ru"
+    language: "ru",
+    parallel: 8,
+    publish: false
   }
 }

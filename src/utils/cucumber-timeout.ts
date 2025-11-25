@@ -1,5 +1,8 @@
 import { setDefaultTimeout } from '@cucumber/cucumber';
 
-const SecondMs = 1_000;
+import { config as loadEnv } from 'dotenv';
+const env = loadEnv({ path: './env/.env' });
 
-setDefaultTimeout(60 * SecondMs);
+const customTimeout = parseInt(env.parsed?.CUCUMBER_CUSTOM_TIMEOUT || '50000');
+
+setDefaultTimeout(customTimeout);

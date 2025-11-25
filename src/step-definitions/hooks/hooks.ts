@@ -1,6 +1,7 @@
 import { After, AfterAll, Before, BeforeAll, Status } from '@cucumber/cucumber';
 import { Browser, BrowserType, chromium, firefox, webkit } from '@playwright/test';
 import { pageFixture } from './browserContextFixture';
+import { setGlobalSettings } from '../../utils/playwright-timeout';
 
 // load env variables from .env file
 import { config as loadEnv } from 'dotenv';
@@ -21,8 +22,6 @@ const config: Config = {
   width: parseInt(env.parsed?.BROWSER_WIDTH || '1920'),
   height: parseInt(env.parsed?.BROWSER_HEIGHT || '1080'),
 };
-
-
 
 const browsers: Record<BrowserAvailable, BrowserType>  = {
   'chromium': chromium,
@@ -54,10 +53,11 @@ async function initializePage(): Promise<void> {
   });
 
   pageFixture.page = await pageFixture.context.newPage();
+  setGlobalSettings(pageFixture.page);
   pageFixture.page.setViewportSize({
     width: config.width,
     height: config.height,
-  })
+  });
 }
 
 BeforeAll(async function() {
