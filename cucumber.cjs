@@ -4,6 +4,7 @@ module.exports = {
     // paths: ['./src/features/Login.feature'],
     require: [
       './src/utils/cucumber-timeout.ts',
+      './src/utils/playwright-timeout.ts',
       './src/step-definitions/**/*.ts',
     ],
     tags: '@regression',
@@ -13,7 +14,7 @@ module.exports = {
     ],
     requireModule: ['ts-node/register'],
     language: "ru",
-    parallel: 8,
+    parallel: 1,
     publish: false
   }
 }

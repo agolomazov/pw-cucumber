@@ -1,4 +1,4 @@
-import { Given, When } from '@cucumber/cucumber';
+import { Given, When, world } from '@cucumber/cucumber';
 import { pageFixture } from './hooks/browserContextFixture';
 import logger from '../logger/logger';
 
@@ -9,6 +9,7 @@ Given('Я открываю главную страницу сайта', async ()
   try {
     await pageFixture.page.goto(url);
     logger.info('Accessing URL:' + url);
+    world.setUrl(url)
   } catch (error) {
     if (error instanceof Error) {
       logger.error('An error has occurred:' + error.message)

@@ -1,11 +1,13 @@
-import { Then, When } from '@cucumber/cucumber';
+import { Then, When, world } from '@cucumber/cucumber';
 import { pageFixture } from './hooks/browserContextFixture';
 import { expect } from '@playwright/test';
 import { Faker, ru } from '@faker-js/faker';
+import logger from '../logger/logger';
 
 const faker = new Faker({ locale: [ru] });
 
 When('Я заполняю поле Имя', async () => {
+  logger.info(`Base URL stored in Cucumber World : ${world.getURL()}`);
   await pageFixture.page.getByPlaceholder('First Name').fill('Joe');
 });
 
@@ -47,11 +49,18 @@ When('Для комментария я указываю {string} и число {
 When('Я заполняю случайным значением поле Имя', async () => {
   const firstName = faker.person.firstName();
   await pageFixture.page.getByPlaceholder('First Name').fill(firstName);
+  world.setFirstName(firstName);
 });
 
 When('Я заполняю случайным значением поле Фамилия', async () => {
   const lastName = faker.person.lastName();
   await pageFixture.page.getByPlaceholder('Last Name').fill(lastName);
+  world.setLastName(lastName);
+});
+
+When('Я ввожу случайный комментарий', async () => {
+  const commentText = `Please could your contact me?\n Thanks ${world.getFirstName()} ${world.getLastName()} ${world.getEmailAddress()}`;
+  await pageFixture.page.getByPlaceholder('Comments').fill(commentText);
 });
 
 When('Я указываю контактный email случайным значением', async () => {
@@ -60,6 +69,7 @@ When('Я указываю контактный email случайным знач
     lastName: faker.person.lastName(),
   });
   await pageFixture.page.getByPlaceholder('Email Address').fill(email);
+  world.setEmailAddress(email);
 });
 
 When('Я ввожу в поле Имя {string} и в поле Фамилия {string}', async (firstName: string, lastName: string) => {
