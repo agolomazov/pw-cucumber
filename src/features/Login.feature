@@ -1,5 +1,3 @@
-            # language: ru
-
             @regression
             Функция: Авторизация на сайте
 

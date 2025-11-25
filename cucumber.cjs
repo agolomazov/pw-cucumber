@@ -11,6 +11,7 @@ module.exports = {
       // 'pretty',
       'html:./reports/cucumber-report.html'
     ],
-    requireModule: ['ts-node/register']
+    requireModule: ['ts-node/register'],
+    language: "ru"
   }
 }

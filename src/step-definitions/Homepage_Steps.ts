@@ -1,11 +1,19 @@
 import { Given, When } from '@cucumber/cucumber';
 import { pageFixture } from './hooks/browserContextFixture';
+import logger from '../logger/logger';
 
 const url = "https://webdriveruniversity.com";
 
 Given('Я открываю главную страницу сайта', async () => {
   // Access URL
-  await pageFixture.page.goto(url);
+  try {
+    await pageFixture.page.goto(url);
+    logger.info('Accessing URL:' + url);
+  } catch (error) {
+    if (error instanceof Error) {
+      logger.error('An error has occurred:' + error.message)
+    }
+  }
 });
 
 When('Я жму по ссылке Contact Us', async () => {

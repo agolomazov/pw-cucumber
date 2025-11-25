@@ -20,5 +20,9 @@
     "dotenv": "^17.2.3",
     "rimraf": "^6.1.2",
     "ts-node": "^10.9.2"
+  },
+  "dependencies": {
+    "@colors/colors": "^1.6.0",
+    "winston": "^3.18.3"
   }
 }
